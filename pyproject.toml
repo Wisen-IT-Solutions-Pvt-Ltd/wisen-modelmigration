@@ -1,0 +1,142 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wisen-modelmigration"
+description = "Test your model migration before your users do: paired OpenAI and Claude evaluation, compatibility checks, cost and latency evidence, and readiness gates."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Kannan Wisen (Kannan Subash)" },
+    { name = "Gym Prathap" },
+]
+maintainers = [{ name = "Wisen IT Solutions, Chennai, India", email = "info@wisenitsolutions.com" }]
+keywords = [
+    "llm", "model-migration", "evaluation", "regression-testing", "openai", "anthropic", "claude",
+    "structured-outputs", "tool-calling", "ci", "llm-evaluation",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+# Base install: offline analysis, deterministic evaluation, reports, SQLite storage, CLI and SDK.
+# No provider SDK is needed to analyze recorded responses.
+dependencies = [
+    "pydantic>=2.7,<3",
+    "jsonschema>=4.21,<5",
+    "sqlalchemy>=2.0.30,<3",
+    "alembic>=1.13,<2",
+    "typer>=0.12",
+    "pyyaml>=6",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+openai = ["openai>=2.0"]
+anthropic = ["anthropic>=2.0"]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "psycopg[binary]>=3.1",
+    "redis>=5",
+    "rq>=1.16",
+]
+all = ["wisen-modelmigration[openai,anthropic,server]"]
+test = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "pytest-asyncio>=0.23",
+    "fakeredis>=2.23",
+    "httpx>=0.27",
+]
+dev = ["wisen-modelmigration[all,test]", "build", "mypy>=1.10", "ruff>=0.5", "twine>=5", "types-PyYAML"]
+
+[project.urls]
+Homepage = "https://pythontrainingcourses.com"
+"ChatGPT Code Developer Training" = "https://pythontrainingcourses.com/ai-tools/chatgpt-developer-training/"
+"Claude Certified Dev Training" = "https://pythontrainingcourses.com/ai-tools/claude-certified-developer-training/"
+Documentation = "https://wisen-it-solutions-pvt-ltd.github.io/wisen-modelmigration/"
+Repository = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration"
+Issues = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration/issues"
+Changelog = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration/blob/main/CHANGELOG.md"
+
+[project.scripts]
+wisen-migrate = "wisen_modelmigration.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "wisen_modelmigration._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wisen_modelmigration = [
+    "py.typed",
+    "storage/migrations/script.py.mako",
+    "storage/migrations/env.py",
+    "storage/migrations/versions/*.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not performance and not live'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "postgres: needs WMM_TEST_POSTGRES_URL (a disposable PostgreSQL database)",
+    "redis: needs WMM_TEST_REDIS_URL (a disposable Redis instance)",
+    "live: calls real provider APIs and spends money; never run in normal CI",
+    "performance: synthetic workload measurements",
+]
+
+[tool.coverage.run]
+source = ["wisen_modelmigration"]
+branch = true
+omit = ["*/storage/migrations/*", "*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/wisen_modelmigration"]
+exclude = ["storage/migrations/"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["rq.*", "fakeredis.*", "uvicorn.*", "jsonschema.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["src/wisen_modelmigration/storage/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "BLE"]
+ignore = ["B008", "S101", "S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "BLE"]
+"tests/performance/**" = ["S", "E501"]
+"examples/**" = ["S", "E501"]
+"src/wisen_modelmigration/scaffold.py" = ["E501"]

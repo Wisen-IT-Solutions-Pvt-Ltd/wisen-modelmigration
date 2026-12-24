@@ -1,0 +1,99 @@
+# Production-style stack: postgres + redis + migrations + api + worker + dashboard.
+#   cp .env.example .env          # then replace every value with a real secret
+#   docker compose up -d --build
+#   docker compose run --rm api wisen-migrate create-admin --email you@example.com --organization acme --project default
+# Ports bind to 127.0.0.1 only; put a TLS-terminating reverse proxy in front for remote access.
+# Live (paid) evaluations stay disabled unless WMM_ALLOW_LIVE_EVALUATIONS=true AND a spending
+# ceiling is set; provider keys are given to the worker only.
+
+x-app-env: &app-env
+  WMM_ENV: production
+  WMM_DATABASE_URL: postgresql+psycopg://wmm:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/wmm
+  WMM_REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379/0
+  WMM_SECRET_KEY: ${WMM_SECRET_KEY:?set WMM_SECRET_KEY in .env}
+  WMM_RETENTION_DAYS: ${WMM_RETENTION_DAYS:-90}
+  WMM_ALLOW_LIVE_EVALUATIONS: ${WMM_ALLOW_LIVE_EVALUATIONS:-false}
+  WMM_MAX_LIVE_BUDGET_USD: ${WMM_MAX_LIVE_BUDGET_USD:-}
+  WMM_LOG_LEVEL: ${WMM_LOG_LEVEL:-INFO}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wmm
+      POSTGRES_DB: wmm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wmm -d wmm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    deploy: { resources: { limits: { memory: 1g } } }
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}", "--appendonly", "yes"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    deploy: { resources: { limits: { memory: 256m } } }
+
+  migrate:
+    build: .
+    image: wisen-modelmigration:0.1.0
+    command: ["wisen-migrate", "db", "upgrade"]
+    environment: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    image: wisen-modelmigration:0.1.0
+    environment: *app-env
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    stop_grace_period: 30s
+    restart: unless-stopped
+    deploy: { resources: { limits: { cpus: "2", memory: 1g } } }
+
+  worker:
+    image: wisen-modelmigration:0.1.0
+    command: ["wisen-migrate", "worker"]
+    environment:
+      <<: *app-env
+      # Provider credentials exist only in the worker; leave empty to keep live evaluation impossible.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    stop_grace_period: 60s
+    restart: unless-stopped
+    healthcheck:
+      disable: true
+    deploy:
+      replicas: 2 # bounded concurrency: each worker process runs one job at a time
+      resources: { limits: { cpus: "1", memory: 1g } }
+
+  dashboard:
+    build: ./dashboard
+    image: wisen-modelmigration-dashboard:0.1.0
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+    deploy: { resources: { limits: { memory: 128m } } }
+
+volumes:
+  pgdata:
+  redisdata:

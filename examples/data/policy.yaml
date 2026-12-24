@@ -1,0 +1,13 @@
+# Example readiness policy. These thresholds are illustrative acceptance criteria,
+# not recommended values: choose them for your own application.
+name: support-release-gate
+version: "1"
+minimum_pass_rate: 0.9
+maximum_pass_rate_drop: 5
+minimum_schema_pass_rate: 0.95
+minimum_tool_pass_rate: 0.95
+maximum_error_rate: 0.05
+maximum_latency_regression_percent: 25
+maximum_cost_increase_percent: 20
+require_all_critical_tests: true
+require_complete_run: true

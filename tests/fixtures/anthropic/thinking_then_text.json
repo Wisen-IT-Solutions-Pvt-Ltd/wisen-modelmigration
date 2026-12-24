@@ -1,0 +1,29 @@
+{
+  "id": "msg_think",
+  "type": "message",
+  "role": "assistant",
+  "model": "fixture-claude-model",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "sig-fixture"
+    },
+    {
+      "type": "text",
+      "text": "The order shipped yesterday.",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 200,
+    "output_tokens": 150,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens_details": {
+      "thinking_tokens": 110
+    }
+  }
+}

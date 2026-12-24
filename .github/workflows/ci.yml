@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests examples
+      - run: ruff format --check src tests examples
+      - run: mypy
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e ".[dev]"
+      # Recorded provider fixtures and scripted fakes only: no provider credentials, no paid calls.
+      - run: pytest -q --cov=wisen_modelmigration --cov-report=term --cov-report=xml --cov-fail-under=85
+      # The evaluation engine, budget enforcement and authorization have stricter gates.
+      - run: >-
+          pytest -q tests/unit tests/integration/test_runner.py tests/integration/test_providers.py tests/integration/test_sdk_transport.py tests/security tests/reliability
+          --cov=wisen_modelmigration.evaluation --cov=wisen_modelmigration.migration --cov=wisen_modelmigration.metrics
+          --cov-report=term --cov-fail-under=90
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: wmm
+          POSTGRES_PASSWORD: wmm-ci-only
+          POSTGRES_DB: wmm_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U wmm" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      # A throwaway service container that exists only for this job.
+      WMM_TEST_POSTGRES_URL: postgresql+psycopg://wmm:wmm-ci-only@localhost:5432/wmm_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q tests/integration tests/security tests/reliability
+      - run: pytest -q -m performance -s tests/performance
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Base install works offline without provider SDKs or server dependencies
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install dist/*.whl
+          /tmp/clean/bin/wisen-migrate --help
+          /tmp/clean/bin/python -c "import wisen_modelmigration, importlib.util as u; assert not any(u.find_spec(m) for m in ('fastapi', 'redis', 'psycopg', 'openai', 'anthropic')), 'unexpected dependency'"
+          cd examples/data && /tmp/clean/bin/wisen-migrate evaluate migration.yaml -o /tmp/results.json || test $? -eq 1
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/ }
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: cp .env.example .env && docker compose config --quiet
+      - run: docker build -t wisen-modelmigration:ci .
+      - run: docker build -t wisen-modelmigration-dashboard:ci dashboard
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: dashboard/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # Example migration gate. Offline: replays recorded responses; costs nothing.
+  migration-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: wisen-migrate check examples/data/migration.yaml
+      - name: Evaluate (the example is expected to be BLOCKED, exit code 1)
+        run: wisen-migrate evaluate examples/data/migration.yaml --github --junit junit.xml -o results.json || test $? -eq 1

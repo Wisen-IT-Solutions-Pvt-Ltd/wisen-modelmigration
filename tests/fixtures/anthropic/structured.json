@@ -1,0 +1,21 @@
+{
+  "id": "msg_struct",
+  "type": "message",
+  "role": "assistant",
+  "model": "fixture-claude-model",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"category\": \"billing\", \"priority\": \"urgent\", \"summary\": \"Refund request.\"}",
+      "citations": null
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 50,
+    "output_tokens": 30,
+    "cache_creation_input_tokens": 300,
+    "cache_read_input_tokens": 1000
+  }
+}

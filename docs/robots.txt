@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wisen-it-solutions-pvt-ltd.github.io/wisen-modelmigration/sitemap.xml

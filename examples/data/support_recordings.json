@@ -1,0 +1,822 @@
+{
+  "format": "wisen-modelmigration.recordings",
+  "version": 1,
+  "description": "Synthetic example recordings",
+  "entries": [
+    {
+      "case_id": "classify-001",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 610,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r1",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "billing",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 95,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 2,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 97
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "classify-001",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 720,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m1",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Billing"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 101,
+            "output_tokens": 3,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "classify-002",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 590,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r2",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "shipping",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 95,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 2,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 97
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "classify-002",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 705,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m2",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Shipping."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 101,
+            "output_tokens": 3,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "classify-003",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 640,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r3",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "account",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 94,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 2,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 96
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "classify-003",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 690,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m3",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "account"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 100,
+            "output_tokens": 2,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "summary-001",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 1450,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r4",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Customer reports late delivery of order #A-1001 with a damaged box and requests a refund of the delivery fee.",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 140,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 31,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 171
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "summary-001",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 1610,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m4",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Order #A-1001 arrived late and damaged; customer wants the delivery fee refunded."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 150,
+            "output_tokens": 24,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "triage-001",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 980,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r5",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Double charge on invoice 2041.\"}",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 260,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 28,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 288
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "triage-001",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 1040,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m5",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"category\": \"billing\", \"priority\": \"high\", \"summary\": \"Invoice 2041 charged twice.\"}"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 280,
+            "output_tokens": 26,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "triage-002",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 1010,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r6",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"category\": \"shipping\", \"priority\": \"normal\", \"summary\": \"Tracking not updated for a week.\"}",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 262,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 27,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 289
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "triage-002",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 1120,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m6",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"category\": \"shipping\", \"priority\": \"urgent\", \"summary\": \"Package tracking stalled.\"}"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 281,
+            "output_tokens": 25,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "tool-001",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 1900,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r7",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "id": "fc_call_7",
+              "call_id": "call_7",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"demo-123\"}",
+              "status": "completed"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 210,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 19,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 229
+          }
+        },
+        {
+          "id": "r7b",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Order demo-123 has shipped and should arrive tomorrow.",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 260,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 14,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 274
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "tool-001",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 2150,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m7",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Let me check."
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_7",
+              "name": "get_order_status",
+              "input": {
+                "order_id": "demo-123"
+              }
+            }
+          ],
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 330,
+            "output_tokens": 40,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        },
+        {
+          "id": "m7b",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Good news: order demo-123 has shipped and arrives tomorrow."
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 400,
+            "output_tokens": 18,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "tool-002",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 520,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r8",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "You're welcome! Have a great day.",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 180,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 9,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 189
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "tool-002",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 560,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "m8",
+          "type": "message",
+          "role": "assistant",
+          "model": "example-claude-model",
+          "content": [
+            {
+              "type": "text",
+              "text": "Happy to help!"
+            }
+          ],
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "usage": {
+            "input_tokens": 300,
+            "output_tokens": 6,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "memory-001",
+      "side": "source",
+      "repetition": 0,
+      "provider": "openai",
+      "model": "example-openai-model",
+      "latency_ms": 700,
+      "attempts": 1,
+      "rounds": [
+        {
+          "id": "r9",
+          "object": "response",
+          "created_at": 1766400000,
+          "model": "example-openai-model",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "id": "msg_x",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "demo-555",
+                  "annotations": []
+                }
+              ]
+            }
+          ],
+          "parallel_tool_calls": true,
+          "tool_choice": "auto",
+          "tools": [],
+          "error": null,
+          "incomplete_details": null,
+          "instructions": null,
+          "metadata": {},
+          "temperature": null,
+          "top_p": null,
+          "usage": {
+            "input_tokens": 150,
+            "input_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "output_tokens": 4,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 154
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "memory-001",
+      "side": "target",
+      "repetition": 0,
+      "provider": "anthropic",
+      "model": "example-claude-model",
+      "latency_ms": 3000,
+      "attempts": 1,
+      "error": {
+        "kind": "overloaded",
+        "status_code": 529,
+        "message": "recorded overloaded error",
+        "retryable": true
+      }
+    }
+  ]
+}

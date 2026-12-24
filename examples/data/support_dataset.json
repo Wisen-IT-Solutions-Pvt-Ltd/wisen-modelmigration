@@ -1,0 +1,206 @@
+{
+  "name": "support-regression",
+  "version": "1",
+  "description": "Synthetic customer-support cases",
+  "cases": [
+    {
+      "id": "classify-001",
+      "input": "Classify this ticket with one word (billing, shipping, account, other): 'I was charged twice for my order.'",
+      "expected_output": "billing",
+      "match": "case_insensitive",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
+      "id": "classify-002",
+      "input": "Classify this ticket with one word (billing, shipping, account, other): 'My parcel is stuck in transit.'",
+      "expected_output": "shipping",
+      "match": "case_insensitive",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
+      "id": "classify-003",
+      "input": "Classify this ticket with one word (billing, shipping, account, other): 'I cannot reset my password.'",
+      "expected_output": "account",
+      "match": "case_insensitive",
+      "tags": [
+        "classification"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "summary-001",
+      "input": "Summarize for an agent: 'Hi, my order #A-1001 arrived late and the box was damaged. I would like a refund for the delivery fee.'",
+      "expected_keywords": [
+        "refund",
+        "delivery"
+      ],
+      "tags": [
+        "summarization"
+      ],
+      "assertions": [
+        {
+          "type": "max_length",
+          "chars": 400
+        }
+      ]
+    },
+    {
+      "id": "triage-001",
+      "input": "Triage this ticket as JSON: 'Double charge on invoice 2041, please fix today.'",
+      "expected_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "billing",
+              "shipping",
+              "account",
+              "other"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "category",
+          "priority",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "structured"
+      ],
+      "priority": "high",
+      "assertions": [
+        {
+          "type": "field_equals",
+          "path": "category",
+          "value": "billing"
+        }
+      ]
+    },
+    {
+      "id": "triage-002",
+      "input": "Triage this ticket as JSON: 'Where is my package? Tracking has not updated for a week.'",
+      "expected_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "billing",
+              "shipping",
+              "account",
+              "other"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "category",
+          "priority",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [
+        "structured"
+      ],
+      "assertions": [
+        {
+          "type": "field_equals",
+          "path": "category",
+          "value": "shipping"
+        }
+      ]
+    },
+    {
+      "id": "tool-001",
+      "input": "What is the status of order demo-123?",
+      "expected_tool_calls": [
+        {
+          "name": "get_order_status",
+          "arguments": {
+            "order_id": "demo-123"
+          }
+        }
+      ],
+      "tool_fixtures": [
+        {
+          "tool": "get_order_status",
+          "arguments": {
+            "order_id": "demo-123"
+          },
+          "result": {
+            "status": "shipped",
+            "eta": "tomorrow"
+          }
+        }
+      ],
+      "expected_keywords": [
+        "shipped"
+      ],
+      "tags": [
+        "tools"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "tool-002",
+      "input": "Thanks, that's all I needed!",
+      "expect_no_tool_calls": true,
+      "tags": [
+        "tools"
+      ]
+    },
+    {
+      "id": "memory-001",
+      "input": [
+        {
+          "role": "user",
+          "content": "My name is Alex and my order number is demo-555."
+        },
+        {
+          "role": "assistant",
+          "content": "Thanks Alex, I have noted order demo-555."
+        },
+        {
+          "role": "user",
+          "content": "Which order number did I give you? Reply with the number only."
+        }
+      ],
+      "expected_output": "demo-555",
+      "match": "normalized",
+      "tags": [
+        "multi-turn"
+      ]
+    }
+  ]
+}

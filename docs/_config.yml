@@ -1,0 +1,10 @@
+# GitHub Pages (Settings > Pages > Deploy from a branch: main, /docs).
+# index.html is served as is; the Markdown pages are rendered to .html with the default theme.
+title: wisen-modelmigration
+description: Test your model migration before your users do.
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+relative_links:
+  enabled: true

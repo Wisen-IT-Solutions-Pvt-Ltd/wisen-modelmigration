@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wisen-modelmigration: test your OpenAI and Claude model migration before your users do</title>
+<meta name="description" content="wisen-modelmigration is a Python package for migrating AI applications between OpenAI and Anthropic Claude models: request compatibility analysis, paired evaluation, structured-output and tool-call conformance, latency and cost evidence, regression detection and readiness gates for CI.">
+<meta name="keywords" content="llm model migration, openai to claude, claude to openai, llm evaluation, regression testing, structured outputs, tool calling, responses api, messages api, ci quality gate, python">
+<meta name="author" content="Wisen IT Solutions">
+<link rel="canonical" href="https://wisen-it-solutions-pvt-ltd.github.io/wisen-modelmigration/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="wisen-modelmigration: test your model migration before your users do">
+<meta property="og:description" content="Compatibility analysis, paired evaluation, regression detection and readiness gates for OpenAI and Claude model migrations.">
+<meta property="og:url" content="https://wisen-it-solutions-pvt-ltd.github.io/wisen-modelmigration/">
+<meta property="og:site_name" content="wisen-modelmigration">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232949c6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "wisen-modelmigration",
+  "description": "Test your model migration before your users do: paired OpenAI and Claude evaluation, compatibility checks, cost and latency evidence, and readiness gates.",
+  "codeRepository": "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.11+",
+  "license": "https://opensource.org/licenses/MIT",
+  "version": "0.1.0",
+  "url": "https://wisen-it-solutions-pvt-ltd.github.io/wisen-modelmigration/",
+  "author": [
+    {"@type": "Person", "name": "Kannan Wisen (Kannan Subash)"},
+    {"@type": "Person", "name": "Gym Prathap"}
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wisen IT Solutions",
+    "url": "https://pythontrainingcourses.com",
+    "email": "info@wisenitsolutions.com",
+    "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN"}
+  }
+}
+</script>
+<style>
+:root{--ink:#1b2130;--muted:#5a6475;--line:#d9dde4;--bg:#fff;--soft:#f6f7f9;--accent:#2949c6;--ok:#1d6b3a;--bad:#a4161a;--warn:#8a5300}
+@media (prefers-color-scheme:dark){:root{--ink:#e6e9ef;--muted:#a3abba;--line:#343b48;--bg:#14171d;--soft:#1b1f27;--accent:#8aa2ff}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+header.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero .wrap{padding-top:48px;padding-bottom:40px}
+h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem}
+.tag{font-size:1.25rem;color:var(--muted);margin:0 0 1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+.install{margin:1.25rem 0 0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.45rem;margin:0 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 .35rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.s-ready{color:var(--ok);font-weight:700}.s-blocked{color:var(--bad);font-weight:700}.s-warn{color:var(--warn);font-weight:700}
+ul.docs{columns:2;padding-left:1.1rem}@media(max-width:640px){ul.docs{columns:1}}
+footer{padding:28px 0 48px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>wisen-modelmigration</h1>
+    <p class="tag">Test your model migration before your users do.</p>
+    <p>Move an AI application between OpenAI and Anthropic Claude models, or between model versions on the
+      same provider, with evidence instead of guesswork. wisen-modelmigration checks which parts of your
+      request configuration carry over, runs the same test cases on the source and the target, judges every
+      response with explicit assertions, and turns the results into a readiness decision against acceptance
+      criteria you define.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration">Source on GitHub</a>
+      <a class="btn alt" href="https://pypi.org/project/wisen-modelmigration/">PyPI</a>
+      <a class="btn alt" href="architecture.html">Architecture</a>
+    </div>
+    <pre class="install"><code>pip install wisen-modelmigration                       # offline analysis, reports, CLI
+pip install "wisen-modelmigration[openai,anthropic]"   # live evaluation
+pip install "wisen-modelmigration[server]"             # REST API, PostgreSQL, Redis workers</code></pre>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Why a migration needs its own tests</h2>
+    <p>Changing a model name is rarely enough. Providers differ in how they take instructions, which request
+      parameters they accept, how they enforce JSON Schemas, how tools are declared and called, how
+      conversation state and prompt caching work, and how tokens are counted and billed. The package does not
+      promise identical answers from different models. It measures what matters for your application and
+      records the conditions so the result can be reproduced and reviewed.</p>
+  </section>
+
+  <section>
+    <h2>Six capabilities</h2>
+    <div class="grid">
+      <div class="card"><h3>Compatibility analysis</h3><p>Explicit findings for the OpenAI Responses API and the Anthropic Messages API: sampling parameters, reasoning controls, structured output, tool choice, state, caching, stop sequences. Nothing is translated silently.</p></div>
+      <div class="card"><h3>Paired evaluation</h3><p>The same cases on both sides, paired by case and repetition, judged by deterministic assertions: exact and normalized match, keywords, JSON Schema, fields, regex, numeric tolerance, tool calls.</p></div>
+      <div class="card"><h3>Regression detection</h3><p>Compare runs case by case, with dataset fingerprints and evaluator versions checked, and no claims about causes.</p></div>
+      <div class="card"><h3>Performance and cost</h3><p>Latency percentiles, provider-correct token accounting and <code>Decimal</code> cost estimates from pricing snapshots you control.</p></div>
+      <div class="card"><h3>Readiness assessment</h3><p><span class="s-ready">READY</span>, <span class="s-warn">READY_WITH_WARNINGS</span>, <span class="s-blocked">BLOCKED</span> or INCONCLUSIVE from criteria you set, with blockers and missing evidence listed. No opaque score.</p></div>
+      <div class="card"><h3>Reproducible evidence</h3><p>Sealed JSON reports with SHA-256 digests and full provenance, plus Markdown, HTML, JUnit XML and GitHub Actions output.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Five-minute offline example</h2>
+<pre><code>from wisen_modelmigration import MigrationRunner, assess_migration, load_dataset, load_project
+
+project = load_project("migration.yaml")
+dataset = load_dataset(project.dataset_path)
+
+report = MigrationRunner(project.config, dataset, recordings=project.recordings_path).run(mode="offline")
+assessment = assess_migration(report, project.config.evaluation_policy)
+
+print(report.summary)
+print(assessment.status, assessment.blockers)</code></pre>
+    <p>Offline mode replays recorded provider responses: no credentials and no network. Live mode sends paid
+      requests only with explicit authorization, a spending ceiling checked before every request, and request,
+      token and retry limits.</p>
+  </section>
+
+  <section>
+    <h2>A quality gate for CI</h2>
+<pre><code>wisen-migrate check migration.yaml --fail-on incompatible
+wisen-migrate evaluate migration.yaml --mode offline --junit junit.xml --github -o results.json
+wisen-migrate assess --run results.json --policy policy.yaml</code></pre>
+    <table>
+      <thead><tr><th>Exit code</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>policy passed</td></tr>
+        <tr><td>1</td><td>policy failed (BLOCKED), compatibility gate failed, or regressions found</td></tr>
+        <tr><td>2</td><td>configuration, dataset or usage error</td></tr>
+        <tr><td>3</td><td>evaluation incomplete or readiness INCONCLUSIVE</td></tr>
+        <tr><td>4</td><td>infrastructure or provider error</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <ul class="docs">
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="providers.html">Providers and compatibility checks</a></li>
+      <li><a href="datasets.html">Datasets and recordings</a></li>
+      <li><a href="evaluations.html">Evaluations and assertions</a></li>
+      <li><a href="migration-policies.html">Migration policies</a></li>
+      <li><a href="cost-accounting.html">Token usage and cost accounting</a></li>
+      <li><a href="security.html">Security and privacy</a></li>
+      <li><a href="deployment.html">Deployment</a></li>
+      <li><a href="api.html">REST API</a></li>
+      <li><a href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration/blob/main/CHANGELOG.md">Changelog</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Learn it in a course</h2>
+    <p>Wisen IT Solutions uses wisen-modelmigration in the
+      <a href="https://pythontrainingcourses.com/ai-tools/chatgpt-developer-training/" title="ChatGPT Code Developer Training">ChatGPT Code Developer Training</a>
+      and the
+      <a href="https://pythontrainingcourses.com/ai-tools/claude-certified-developer-training/" title="Claude Certified Developer Training">Claude Certified Developer Training</a>,
+      where participants move a working assistant between OpenAI and Claude and defend the decision with a
+      readiness report. More courses are on the
+      <a href="https://pythontrainingcourses.com" title="Python training courses by Wisen IT Solutions">Wisen IT Solutions training site</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>wisen-modelmigration 0.1.0 · MIT License · by Kannan Wisen (Kannan Subash) and Gym Prathap,
+    <a href="https://pythontrainingcourses.com">Wisen IT Solutions</a>, Chennai, India ·
+    <a href="https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-modelmigration/issues">Report an issue</a> ·
+    <a href="mailto:info@wisenitsolutions.com">info@wisenitsolutions.com</a></p>
+</footer>
+</body>
+</html>

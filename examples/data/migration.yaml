@@ -1,0 +1,41 @@
+# Example migration project (synthetic). Model names are placeholders: replace them with
+# the model IDs you actually use. Credentials are read from the environment, never from here.
+name: support-assistant-openai-to-claude
+description: Customer-support assistant moving from an OpenAI model to a Claude model.
+source:
+  provider: openai
+  model: example-openai-model
+  request_parameters:
+    temperature: 0.2
+  capabilities:
+    supports_structured_output: true
+    supports_sampling_parameters: true
+target:
+  provider: anthropic
+  model: example-claude-model
+  capabilities:
+    supports_structured_output: true
+    supports_forced_tool_choice: false
+request_policy:
+  instructions: >-
+    You are a customer-support assistant. Answer briefly and use the get_order_status tool
+    when the user asks about an order.
+  max_output_tokens: 600
+  tools:
+    - name: get_order_status
+      description: Look up the shipping status of an order.
+      strict: true
+      parameters:
+        type: object
+        properties:
+          order_id: {type: string}
+        required: [order_id]
+        additionalProperties: false
+execution_limits:
+  concurrency: 2
+  order: alternating
+  seed: 7
+dataset: support_dataset.json
+recordings: support_recordings.json
+pricing: pricing.example.yaml
+policy: policy.yaml
